@@ -48,13 +48,14 @@ def criar_usuario(usuarios):
 def criar_conta(numero_conta, contas, usuarios):
     cpf = input("Informe o CPF do usuário: ")
     agencia = '0001'
-    numero_conta += 1
     usuario = [usuario for usuario in usuarios if usuario['cpf'] == cpf]
 
     if not usuario:
         print("Usuário não encontrado, por favor crie um usuário antes de criar uma conta.")
-        return
+        return numero_conta  
 
+    numero_conta += 1 
+    
     nova_conta = {
         'agencia': agencia,
         'numero_conta': numero_conta,
@@ -62,8 +63,8 @@ def criar_conta(numero_conta, contas, usuarios):
     }
 
     contas.append(nova_conta)
-    print(contas)
     print("Conta criada com sucesso!")
+    print(f"Conta nº {numero_conta} criada para {usuario[0]['nome']}")
 
     return numero_conta
 
