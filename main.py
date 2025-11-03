@@ -1,3 +1,5 @@
+from datetime import datetime
+
 menu = """
 
 [d] Depositar
@@ -19,6 +21,14 @@ numero_conta = 1
 usuarios = []
 contas = []
 
+def log_transacao(func):
+    def wrapper(*args, **kwargs):
+        print(f'[LOG] {func.__name__} - {datetime.now()}')
+        resultado = func(*args, **kwargs)  
+        return resultado  
+    return wrapper
+
+@log_transacao
 def criar_usuario(usuarios):
     nome = input("Informe o nome completo: ")
     idade = input("Informe a idade: ")
@@ -45,6 +55,7 @@ def criar_usuario(usuarios):
     print("Usuário criado com sucesso!")
     print(f"Total de usuários: {len(usuarios)}")
 
+@log_transacao
 def criar_conta(numero_conta, contas, usuarios):
     cpf = input("Informe o CPF do usuário: ")
     agencia = '0001'
@@ -68,6 +79,7 @@ def criar_conta(numero_conta, contas, usuarios):
 
     return numero_conta
 
+@log_transacao
 def deposito(valor, /):
     if valor > 0:
         registro = f"Depósito: R$ {valor:.2f}\n"
@@ -76,6 +88,7 @@ def deposito(valor, /):
         print("Operação falhou! O valor informado é inválido.")
         return 0, ""
 
+@log_transacao
 def saque(*,valor, saldo, limite,  LIMITE_SAQUES, numero_saques):
     excedeu_saldo = valor > saldo
     excedeu_limite = valor > limite
@@ -101,6 +114,7 @@ def saque(*,valor, saldo, limite,  LIMITE_SAQUES, numero_saques):
     registro = f"Saque: R$ {valor:.2f}\n"
     return novo_saldo, registro, 1
 
+@log_transacao
 def extrato_conta( saldo, /, *, extrato,):
     print("\n================ EXTRATO ================")
     print("Não foram realizadas movimentações." if not extrato else extrato)
