@@ -1,4 +1,5 @@
 from datetime import datetime
+from pathlib import Path
 
 menu = """
 
@@ -18,13 +19,20 @@ numero_saques = 0
 LIMITE_SAQUES = 3
 numero_conta = 1
 
+ROOT_PATH = Path(__file__).parent
+
 usuarios = []
 contas = []
 
 def log_transacao(func):
     def wrapper(*args, **kwargs):
-        print(f'[LOG] {func.__name__} - {datetime.now()}')
-        resultado = func(*args, **kwargs)  
+        data_formatada = datetime.now().strftime('%d/%m/%Y')
+        print(f'[LOG] {func.__name__} - {data_formatada}')
+        resultado = func(*args, **kwargs)
+        with open(ROOT_PATH / 'log.txt', 'a', encoding='utf-8') as file:
+            file.write(
+                f'{data_formatada} - função: {func.__name__} executada com os argumentos {args} e {kwargs} retornou {resultado} \n'
+            )
         return resultado  
     return wrapper
 
